@@ -1,0 +1,44 @@
+{
+  "name": "hearmotion",
+  "version": "0.1.0",
+  "description": "Sound that follows your animation, frame by frame. UI sounds made live with Web Audio, for CSS, GSAP and Motion. No audio files, no dependencies.",
+  "keywords": [
+    "sound",
+    "ui",
+    "web-audio",
+    "animation",
+    "gsap",
+    "motion"
+  ],
+  "license": "MIT",
+  "homepage": "https://hearmotion.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/psyduckbuilds/hearmotion.git",
+    "directory": "packages/hearmotion"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./hearmotion.d.ts",
+      "default": "./hearmotion.js"
+    }
+  },
+  "types": "./hearmotion.d.ts",
+  "files": [
+    "hearmotion.js",
+    "hearmotion.d.ts"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node test.mjs && node --test browser.test.mjs"
+  },
+  "devDependencies": {
+    "gsap": "^3.15.1",
+    "motion": "^15.0.3",
+    "playwright": "1.66.1"
+  }
+}
