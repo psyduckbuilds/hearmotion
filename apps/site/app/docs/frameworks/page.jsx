@@ -70,7 +70,7 @@ onUnmounted(() => unbind?.());
       <p>In Astro, or anything else with a build step, import from the package name instead.</p>
       <Code>{`<button data-hear>Save</button>
 <script type="module">
-  import { bind } from 'https://cdn.jsdelivr.net/npm/hearmotion@0.1.0/hearmotion.js';
+  import { bind } from 'https://cdn.jsdelivr.net/npm/hearmotion@0.1/hearmotion.js';
   bind();
 </script>`}</Code>
 

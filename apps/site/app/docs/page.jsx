@@ -21,7 +21,7 @@ export default function Page() {
       <h2>Install</h2>
       <Code>{`npm install hearmotion`}</Code>
       <p>Without a build step, import it from a CDN:</p>
-      <Code>{`import { bind, play } from 'https://cdn.jsdelivr.net/npm/hearmotion@0.1.0/hearmotion.js';`}</Code>
+      <Code>{`import { bind, play } from 'https://cdn.jsdelivr.net/npm/hearmotion@0.1/hearmotion.js';`}</Code>
       <p>It is an ES module with no dependencies. Importing it on the server is safe; sound only plays in the browser.</p>
 
       <h2>Add sounds in markup</h2>

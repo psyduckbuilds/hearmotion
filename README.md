@@ -25,7 +25,7 @@ npm install hearmotion
 Without a build step, import it from a CDN:
 
 ```js
-import { bind, play } from 'https://cdn.jsdelivr.net/npm/hearmotion@0.1.0/hearmotion.js';
+import { bind, play } from 'https://cdn.jsdelivr.net/npm/hearmotion@0.1/hearmotion.js';
 ```
 
 An agent skill lives in `skills/hearmotion/`; install it with `npx skills add psyduckbuilds/hearmotion`.
