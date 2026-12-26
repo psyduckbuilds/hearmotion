@@ -1,6 +1,6 @@
 {
   "name": "hearmotion",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sound that follows your animation, frame by frame. UI sounds made live with Web Audio, for CSS, GSAP and Motion. No audio files, no dependencies.",
   "keywords": [
     "sound",

@@ -245,3 +245,19 @@ test('the same cue is identical every time', async () => {
     return x.length === y.length && x.every((v, i) => Math.abs(v - y[i]) < 1e-6);
   }), true);
 });
+
+test('a short sound is heard on time after a quiet spell, and activity wakes the audio before it is needed', async () => {
+  const r = await page(async () => {
+    await wait(4000);
+    const t = performance.now();
+    f.play('open', { follow: slide(box(), { duration: 200 }) });
+    await wait(600);
+    const soon = peak(t, t + 220);
+    await ac.suspend();
+    dispatchEvent(new PointerEvent('pointermove'));
+    await wait(800);
+    return { soon, state: ac.state };
+  });
+  assert.ok(r.soon > 0, 'heard while it moves');
+  assert.equal(r.state, 'running');
+});

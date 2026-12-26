@@ -155,7 +155,7 @@ export function setVolume(v) {
   if (bus && enabled()) bus.out.gain.setTargetAtTime(volume(), ctx.currentTime, 0.02);
 }
 
-let ctx, bus, idle, liveEnd = 0;
+let ctx, bus, idle, liveEnd = 0, stirred = 0;
 
 // A fixed random sequence (mulberry32): the noise is the same on every load, so every cue is too
 function seeded(seed) {
@@ -169,16 +169,29 @@ function seeded(seed) {
 const last = new Map(), playing = new Map(), holding = new Set();
 
 function audio() {
-  if (!ctx) { ctx = new AudioContext(); bus = makeBus(ctx, volume()); }
+  if (!ctx) {
+    ctx = new AudioContext(); bus = makeBus(ctx, volume());
+    ['pointermove', 'pointerdown', 'keydown', 'wheel', 'scroll'].forEach((t) => addEventListener(t, stir, { passive: true, capture: true }));
+  }
+  stirred = performance.now();
   bus.out.gain.setTargetAtTime(volume(), ctx.currentTime, 0.02); // may have been hushed, or changed in another tab
   if (ctx.state !== 'running') ctx.resume(); // suspended, or interrupted by a call on iOS
 }
 
-// Nothing sounding for a while: suspend the context so it stops using the CPU
+// Waking a suspended context takes a few hundred ms, longer than a short sound. So wake it at the first sign of the
+// visitor, who has to move, scroll or type before most sounds.
+function stir() {
+  stirred = performance.now();
+  if (ctx.state === 'running' || !enabled() || navigator.userActivation?.hasBeenActive === false) return;
+  audio();
+  rest();
+}
+
+// Nothing sounding and nobody there for 30 s, or sound turned off: suspend the context so it stops using the CPU
 function rest() {
   clearTimeout(idle);
   idle = setTimeout(() => {
-    if (!holding.size && ctx.currentTime > liveEnd + 1) ctx.suspend();
+    if (!holding.size && ctx.currentTime > liveEnd + 1 && (!enabled() || performance.now() - stirred > 30000)) ctx.suspend();
     else rest();
   }, 2000);
 }
