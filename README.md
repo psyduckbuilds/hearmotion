@@ -4,6 +4,8 @@
 
 **[Hear it at hearmotion.pages.dev](https://hearmotion.pages.dev)**
 
+[![Watch the 36-second film, with sound: a box slides across the screen and its sound follows its speed](video/poster.png)](https://cdn.jsdelivr.net/gh/psyduckbuilds/hearmotion@main/video/hearmotion.mp4)
+
 ```js
 play('open', { follow: drawer });
 ```
