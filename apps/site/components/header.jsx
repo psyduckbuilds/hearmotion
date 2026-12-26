@@ -16,7 +16,14 @@ export function Header() {
     <header className="site">
       <a className="skip" href="#main">Skip to content</a>
       <div className="brand">
-        <Link href="/" className="name">hearmotion</Link>
+        <Link href="/" className="name">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <rect x="1" y="9" width="2.5" height="6" rx="1.25"/>
+            <rect x="5.5" y="6.5" width="2.5" height="11" rx="1.25"/>
+            <rect x="10" y="5.5" width="13" height="13" rx="3.5"/>
+          </svg>
+          hearmotion
+        </Link>
         <button className="sound" aria-pressed={on} aria-label="Sound" onClick={toggle}>
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d={SPEAKER + (on ? WAVES : CROSS)} /></svg>
           <span>{on ? 'On' : 'Off'}</span>

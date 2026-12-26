@@ -24,7 +24,7 @@ a:hover { text-decoration-color: currentColor; }
 header.site, .home main, .home footer { max-width: 672px; margin: 0 auto; padding: 0 24px; }
 header.site { display: grid; grid-template-columns: 1fr auto; align-items: center; padding-top: 80px; }
 .brand { display: flex; align-items: center; gap: 6px; }
-.brand .name { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; }
+.brand .name { display: flex; align-items: center; gap: 7px; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; }
 .sound { display: inline-flex; align-items: center; padding: 6px; border: 0; background: none; border-radius: 6px; color: var(--mute); cursor: pointer; }
 .sound:hover, .sound[aria-pressed="true"] { color: var(--ink); }
 .sound svg { width: 16px; height: 16px; }
@@ -178,6 +178,7 @@ canvas.wave { display: block; width: 100%; height: 40px; color: var(--ink); }
 }
 @media (max-width: 480px) {
   header.site { padding-top: 40px; }
+  .brand .sound span { display: none; }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .knobs { grid-template-columns: minmax(0, 1fr); }
 }
