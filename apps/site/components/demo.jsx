@@ -1,12 +1,13 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { Play as PlayIcon, Pointer } from 'lucide-react';
 import { play, start } from 'hearmotion';
 import { useEmphasis } from '../lib/sound';
 
 // Play a cue (a name or a cue object) at the sidebar's emphasis
 export function Play({ cue, opts, children }) {
   const emphasis = useEmphasis();
-  return <button className="btn" onClick={(e) => play(cue, { el: e.currentTarget, emphasis, ...opts })}>{children}</button>;
+  return <button className="btn" onClick={(e) => play(cue, { el: e.currentTarget, emphasis, ...opts })}><PlayIcon />{children}</button>;
 }
 
 // Sound for as long as it's pressed
@@ -24,5 +25,5 @@ export function Hold({ cue, children }) {
     ends.forEach((t) => addEventListener(t, up));
     return () => { ends.forEach((t) => removeEventListener(t, up)); held.current?.release(); };
   }, []);
-  return <button className={on ? 'btn primary' : 'btn'} onPointerDown={down} onKeyDown={down}>{children}</button>;
+  return <button className={on ? 'btn primary' : 'btn'} onPointerDown={down} onKeyDown={down}><Pointer />{children}</button>;
 }

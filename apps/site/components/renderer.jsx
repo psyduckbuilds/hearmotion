@@ -1,4 +1,5 @@
 'use client';
+import { Download } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { CUES, renderToBuffer, toWav } from 'hearmotion';
 import { drawWave } from '../lib/wave';
@@ -27,7 +28,7 @@ export function Renderer() {
         <label>Cue <select value={cue} onChange={(e) => setCue(e.target.value)}>{Object.keys(CUES).filter((n) => n !== 'toggle').map((n) => <option key={n}>{n}</option>)}</select></label>
         <label>Emphasis <select value={emphasis} onChange={(e) => setEmphasis(e.target.value)}>{['subtle', 'normal', 'strong'].map((n) => <option key={n}>{n}</option>)}</select></label>
         <label><input type="checkbox" checked={tail} onChange={(e) => setTail(e.target.checked)} /> Room tail</label>
-        <a className="btn primary" href={url} download={`${cue}-${emphasis}.wav`}>Download WAV</a>
+        <a className="btn primary" href={url} download={`${cue}-${emphasis}.wav`}><Download />Download WAV</a>
         <span className="status" role="status">{stats}</span>
       </div>
       <canvas className="wave" ref={wave} width="1280" height="120" aria-hidden="true" style={{ height: 60 }} />

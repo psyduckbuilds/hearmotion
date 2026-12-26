@@ -7,8 +7,9 @@
     "build": "next build"
   },
   "dependencies": {
-    "hearmotion": "workspace:*",
     "gsap": "^3.15.1",
+    "hearmotion": "workspace:*",
+    "lucide-react": "^1.96.0",
     "motion": "^15.0.3",
     "next": "16.5.3",
     "react": "19.3.1",

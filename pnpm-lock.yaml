@@ -193,6 +193,9 @@ importers:
       hearmotion:
         specifier: workspace:*
         version: link:../../packages/hearmotion
+      lucide-react:
+        specifier: ^1.96.0
+        version: 1.96.0(react@19.3.1)
       motion:
         specifier: ^15.0.3
         version: 15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -542,6 +545,15 @@ packages:
   gsap@3.15.1:
     resolution: {integrity: sha512-63yjWRFWj3QRP1UOuD8kcidCcy3nxb1mMRpwHr/xJRvPfm9GtWOXFAYUiL0ro1fgPq2nY53LR+98pAgy9BumBg==}
 
+  lucide-react@1.96.0:
+    resolution: {integrity: sha512-ctA7nWIg+xWPGZZDZbvoQuwelmaE0jFLu4NDujKRCLvIH49gV7K/IC0ed+B45YeKo3Gxkd7cEnbups/9k07hhw==}
+    peerDependencies:
+      '@types/react': '*'
+      react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
   motion-dom@15.0.3:
     resolution: {integrity: sha512-eqM+FHP/Xs49ZkeDbb6FTUeq/XETWiUgKESk5eMRhPYU2F0rg9plGEjMDw9q6+5GNSHjtl8VeOVJdCfHF5qsRQ==}
 
@@ -858,6 +870,10 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
 
   gsap@3.15.1: {}
+
+  lucide-react@1.96.0(react@19.3.1):
+    dependencies:
+      react: 19.3.1
 
   motion-dom@15.0.3:
     dependencies:

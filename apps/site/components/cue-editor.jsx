@@ -1,4 +1,5 @@
 'use client';
+import { Play } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { CUES, play } from 'hearmotion';
 import { drawWave } from '../lib/wave';
@@ -34,7 +35,7 @@ export function CueEditor() {
         <label>Start from <select defaultValue="success" onChange={(e) => setSrc(json(e.target.value))}>
           {Object.keys(CUES).filter((n) => n !== 'toggle').map((n) => <option key={n}>{n}</option>)}
         </select></label>
-        <button className="btn primary" disabled={!cue} onClick={(e) => play(cue, { el: e.currentTarget })}>Play</button>
+        <button className="btn primary" disabled={!cue} onClick={(e) => play(cue, { el: e.currentTarget })}><Play />Play</button>
         <CopyButton className="btn" label="Copy as code" text={asCode} disabled={!cue} />
         <span className={error || bad ? 'status bad' : 'status'} role="status">{error || bad || `${cue.layers.length} layer${cue.layers.length > 1 ? 's' : ''}${length}`}</span>
       </div>

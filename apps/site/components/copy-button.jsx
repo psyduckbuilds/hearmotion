@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { Check, Copy, X } from 'lucide-react';
 
 // text is a string, or a function that returns one
 export function CopyButton({ text, label = 'Copy', ...props }) {
@@ -11,5 +12,6 @@ export function CopyButton({ text, label = 'Copy', ...props }) {
     } catch { setNow('Copy blocked'); }
     setTimeout(() => setNow(label), 1500);
   };
-  return <button type="button" onClick={copy} {...props}>{now}</button>;
+  const Icon = now === 'Copied' ? Check : now === label ? Copy : X;
+  return <button type="button" onClick={copy} {...props}><Icon /><span aria-live="polite">{now}</span></button>;
 }

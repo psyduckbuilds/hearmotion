@@ -10,7 +10,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Before the first paint, so a saved theme never flashes */}
+        <script dangerouslySetInnerHTML={{ __html: "try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}" }} />
+      </head>
       <body>
         {children}
         <Sounds />

@@ -20,14 +20,26 @@ a:hover { text-decoration-color: currentColor; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 16px; top: 16px; background: var(--ink); color: var(--bg); padding: 8px 12px; border-radius: 8px; z-index: 10; }
 
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* Icons */
+.lucide { flex: none; width: 1em; height: 1em; stroke-width: 2; }
+.btn, .copy, .link, .pager span { display: inline-flex; align-items: center; gap: 6px; }
+.icon { display: inline-flex; padding: 6px; margin: -6px; border: 0; border-radius: 6px; background: none; color: var(--mute); cursor: pointer; }
+.icon:hover { color: var(--ink); }
+.icon .lucide, .sound .lucide { width: 17px; height: 17px; }
+
+/* The theme change: the new page is drawn over the old one, and theme-toggle.jsx opens it as a circle */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
 /* Page */
 header.site, .home main, .home footer { max-width: 672px; margin: 0 auto; padding: 0 24px; }
 header.site { display: grid; grid-template-columns: 1fr auto; align-items: center; padding-top: 80px; }
 .brand { display: flex; align-items: center; gap: 6px; }
 .brand .name { display: flex; align-items: center; gap: 7px; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; }
-.sound { display: inline-flex; align-items: center; padding: 6px; border: 0; background: none; border-radius: 6px; color: var(--mute); cursor: pointer; }
+.sound { display: inline-flex; align-items: center; gap: 4px; padding: 6px; border: 0; background: none; border-radius: 6px; color: var(--mute); cursor: pointer; }
 .sound:hover, .sound[aria-pressed="true"] { color: var(--ink); }
-.sound svg { width: 16px; height: 16px; }
 .tagline { grid-column: 1 / -1; margin: 0; }
 nav.top { grid-area: 1 / 2; display: flex; gap: 16px; align-items: center; }
 nav.top a { display: inline-flex; color: var(--mute); text-decoration: none; }
@@ -56,7 +68,7 @@ main li { margin: 4px 0; }
 main li::marker { color: var(--mute); }
 main strong { color: var(--ink); font-weight: 500; }
 code { font-family: var(--mono); font-size: 0.87em; color: var(--ink); }
-pre { position: relative; margin: 12px 0 16px; padding: 0 68px 0 16px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; line-height: 1.65; }
+pre { position: relative; margin: 12px 0 16px; padding: 0 88px 0 16px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; line-height: 1.65; }
 pre code { display: block; padding: 14px 0; overflow-x: auto; font-size: inherit; }
 pre .copy { position: absolute; top: 9px; right: 8px; padding: 3px 8px; border: 0; border-radius: 6px; background: var(--bg); color: var(--mute); font: 13px system-ui, sans-serif; cursor: pointer; }
 pre .copy:hover { color: var(--ink); }
@@ -79,7 +91,7 @@ select option { background: var(--bg); }
 @supports (appearance: base-select) {
   select, ::picker(select) { appearance: base-select; }
   select { align-items: center; gap: 6px; white-space: nowrap; cursor: pointer; }
-  select::picker-icon { content: ""; flex: none; width: 6px; height: 6px; margin: -3px 2px 0 auto; border: solid var(--mute); border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
+  select::picker-icon { content: ""; flex: none; width: 14px; height: 14px; margin-left: auto; background: var(--mute); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain; }
   ::picker(select) { margin: 4px 0; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); box-shadow: 0 8px 24px rgb(0 0 0 / 0.16); }
   select option { min-height: 32px; padding: 4px 8px; border-radius: 5px; background: none; color: var(--text); }
   select option:hover, select option:focus-visible { outline: 0; background: var(--panel); color: var(--ink); }
@@ -161,7 +173,7 @@ canvas.wave { display: block; width: 100%; height: 40px; color: var(--ink); }
 .pager { display: flex; justify-content: space-between; margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line); }
 .pager a { display: grid; text-decoration: none; }
 .pager small { font-size: 13px; color: var(--mute); }
-.pager .next { text-align: right; }
+.pager .next { justify-items: end; }
 .editor { display: grid; gap: 12px; margin: 12px 0 16px; padding: 16px; border: 1px solid var(--line); border-radius: 8px; }
 .editor textarea { min-height: 260px; font-family: var(--mono); font-size: 13px; line-height: 1.55; tab-size: 2; }
 .editor .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -178,7 +190,8 @@ canvas.wave { display: block; width: 100%; height: 40px; color: var(--ink); }
 }
 @media (max-width: 480px) {
   header.site { padding-top: 40px; }
-  .brand .sound span { display: none; }
+  nav.top { grid-area: 2 / 1; margin-top: 8px; }
+  .tagline { margin-top: 8px; }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .knobs { grid-template-columns: minmax(0, 1fr); }
 }

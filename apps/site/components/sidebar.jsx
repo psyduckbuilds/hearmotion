@@ -1,4 +1,5 @@
 'use client';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
@@ -33,8 +34,8 @@ export function Pager() {
   const here = useHere(), prev = pages[here - 1], next = pages[here + 1];
   return (
     <nav className="pager" aria-label="Pages">
-      {prev ? <Link href={prev.href}><small>Previous</small>{prev.label}</Link> : <span />}
-      {next && <Link className="next" href={next.href}><small>Next</small>{next.label}</Link>}
+      {prev ? <Link href={prev.href}><small>Previous</small><span><ArrowLeft />{prev.label}</span></Link> : <span />}
+      {next && <Link className="next" href={next.href}><small>Next</small><span>{next.label}<ArrowRight /></span></Link>}
     </nav>
   );
 }

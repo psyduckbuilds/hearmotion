@@ -1,4 +1,5 @@
 'use client';
+import { Play, Undo2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { play } from 'hearmotion';
 import { Code } from './code';
@@ -137,8 +138,8 @@ export function Playground() {
           <Pick name="cue" label="Cue" options={['navigate', 'open', 'close', 'spring', 'wipe', 'expand', 'send', 'drop']} />
         </div>
         <div className="bar">
-          <button className="btn primary">Play</button>
-          <button type="button" className="btn" onClick={() => go(true)}>Reverse</button>
+          <button className="btn primary"><Play />Play</button>
+          <button type="button" className="btn" onClick={() => go(true)}><Undo2 />Reverse</button>
           <span role="status">{status}</span>
           <SoundOn />
         </div>
